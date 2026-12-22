@@ -1,6 +1,7 @@
 // MIX & MATCH boards.
 // Each board is an unlabelled diagram. Each label is one blank the user fills by dragging a term onto it.
 //   x, y  : pixel position of the label line's free end on the ORIGINAL image (size W x H)
+//   dx    : optional; shifts that tag further left by this many image pixels, with a connector line
 //   side  : where the term tag sits relative to that point: 'l' left, 'r' right, 't' above, 'b' below
 //   term  : the correct answer (two labels may share a term; either chip counts)
 //   note  : function / supply, shown after Check
@@ -44,6 +45,37 @@ const anatomyBank = [
       { x: 1645, y: 519, side: 'r', term: 'Great saphenous vein and saphenous nerve', note: 'Superficial on the medial leg; the vein passes in front of the medial malleolus.', ex: 'The saphenous nerve is the terminal sensory branch of the femoral nerve (L3–4) to the medial leg; it can be injured in vein harvest or varicose vein surgery.' },
       { x: 1560, y: 413, side: 'r', term: 'Tibialis posterior', note: 'Main inverter; supports the medial arch. Tibial nerve, L4–L5.', ex: 'Tendon degeneration → arch collapse → adult acquired flatfoot ("too many toes", cannot single heel raise). Weak inversion with foot drop suggests an L5 root lesion rather than peroneal nerve palsy.' },
       { x: 1371, y: 302, side: 'r', term: 'Tibia', note: 'Weight-bearing bone; the anteromedial surface lies just under the skin.', ex: 'Tibial shaft fracture is the commonest cause of acute compartment syndrome; the subcutaneous surface explains frequent open fractures.' }
+    ]
+  },
+  {
+    id: 'wheelchair_parts',
+    title: 'Wheelchair parts',
+    sub: 'Conventional folding manual wheelchair. Anti-tip casters (part 17 in the key) are not pictured.',
+    image_url: 'images/mixmatch_wheelchair.jpg',
+    W: 2330, H: 1346,
+    groups: [
+      { name: 'Seat width', color: '#1F6F78', text: 'Widest point of hips or thighs + 5 cm (about 2.5 cm each side). Too wide → leaning, hard reach to handrims; too narrow → pressure on the trochanters.' },
+      { name: 'Seat depth', color: '#4F73B5', text: 'Back of buttock to popliteal fossa − 5 cm (2–3 fingers). Too deep → pressure behind the knee and sliding into posterior pelvic tilt; too short → more ischial pressure.' },
+      { name: 'Seat height and footrest', color: '#C27C3E', text: 'Popliteal fossa to heel + 5 cm, with the footplate at least 5 cm off the floor. For hemiplegic foot propulsion, use a lower ("hemi-height") seat.' },
+      { name: 'Back and armrest height', color: '#D23F47', text: 'Back: low for active users (free scapulae), high or reclining for poor trunk control. Armrest: seat to elbow at 90° + 2.5 cm.' }
+    ],
+    labels: [
+      { x: 610, y: 896, side: 'l', term: 'Footrest', note: 'Footplate that supports the feet; height-adjustable.', ex: 'Set so the thighs are level and the plate clears the floor by at least 5 cm. Too high lifts the thighs and loads the ischial tuberosities → pressure injury risk.' },
+      { x: 666, y: 848, side: 'l', dx: 300, term: 'Legrest', note: 'Calf support; elevating legrests raise the leg with the knee extended.', ex: 'Elevating legrests for leg oedema, a knee that cannot bend, or a transtibial amputee (a residual limb board stops knee flexion contracture). They lengthen the chair and widen the turning circle.' },
+      { x: 676, y: 756, side: 'l', term: 'Front rigging', note: 'The hangers that carry the footrests and legrests; usually swing-away and detachable.', ex: 'Swing-away rigging lets the chair get close to the bed or car for transfers. A 90° hanger angle shortens the chair but needs hamstring length; tight hamstrings need a 60–70° angle.' },
+      { x: 704, y: 670, side: 'l', dx: 300, term: 'Frame', note: 'Folding (cross-brace) or rigid. Standard chairs are heavy; lightweight and ultralightweight frames are easier to propel.', ex: 'A rigid ultralight frame wastes less energy and suits an active paraplegic; a folding frame is easier to put in a car.' },
+      { x: 708, y: 596, side: 'l', term: 'Seat', note: 'Standard sling seat of upholstery between the side rails.', ex: 'A sling seat "hammocks": the hips adduct and internally rotate and the pelvis tilts or becomes oblique. Use a solid seat insert plus a pressure-relieving cushion for long-term users (e.g. SCI).' },
+      { x: 708, y: 520, side: 'l', dx: 300, term: 'Metal skirt', note: 'Side panel (clothing guard) between the armrest and the seat.', ex: 'Keeps clothes and the hand off the wheel, and gives a smooth surface for side or sliding-board transfers.' },
+      { x: 816, y: 474, side: 't', term: 'Armrests', note: 'Full-length or desk-length; fixed, removable or flip-up.', ex: 'Removable or flip-up armrests are needed for sliding-board transfers; desk-length armrests let the user get close to a table. Too high → shoulder elevation; too low → slumping and kyphosis.' },
+      { x: 918, y: 346, side: 'l', dx: 300, term: 'Backrest', note: 'Back support; height, tension and recline vary.', ex: 'Active paraplegic: low back below the scapulae for free propulsion. High tetraplegia or poor trunk control: high back, with tilt-in-space or recline for pressure relief and head support.' },
+      { x: 990, y: 156, side: 't', term: 'Push handles', note: 'Handles for an attendant pushing the chair.', ex: 'An attendant-propelled chair needs them; independent active users often remove them to save weight.' },
+      { x: 1344, y: 232, side: 't', term: 'Push axle', note: 'Your key names this "push axle"; the line points to the top edge of the back frame.', ex: 'Check this label against your textbook: standard texts do not use this term for this part.' },
+      { x: 1580, y: 534, side: 'r', term: 'Rear wheels', note: 'Large drive wheels (usually 24 inch); pneumatic or solid tyres.', ex: 'Moving the axle forward makes the chair easier to turn and propel and reduces shoulder load, but it tips backwards more easily (add anti-tip casters). Camber widens the base for stability. After bilateral transfemoral amputation the body\'s centre of mass shifts back, so the axle is moved back (amputee adaptor).' },
+      { x: 1654, y: 630, side: 'r', term: 'Handrims', note: 'Rims on the rear wheels that the user pushes.', ex: 'C6 tetraplegia (weak grip): friction-coated rims or projections (quad pegs). Teach long, smooth strokes to reduce shoulder overuse injury.' },
+      { x: 1676, y: 724, side: 'r', term: 'Brakes', note: 'Wheel locks; lever or toggle type.', ex: 'Lock both before every transfer. Brake extensions help users with weak grip or limited reach, e.g. on the affected side in hemiplegia.' },
+      { x: 1684, y: 892, side: 'r', term: 'Tipping lever', note: 'Rear tube the attendant steps on to tip the chair back.', ex: 'Used to lift the casters to climb a kerb or step.' },
+      { x: 1646, y: 1080, side: 'r', term: 'Crossbars', note: 'X-shaped cross-brace under the seat.', ex: 'Lets the frame fold sideways for transport; rigid frames have none.' },
+      { x: 1362, y: 1182, side: 'b', term: 'Caster wheels', note: 'Small front wheels that swivel for steering.', ex: 'Small casters turn easily but catch on rough ground; larger casters roll better outdoors. Active users learn the "wheelie" (balancing on the rear wheels) to clear kerbs.' }
     ]
   }
 ];
